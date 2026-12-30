@@ -1,0 +1,32 @@
+version: 1
+project:
+  name: "Erdős Problem 265 (Folklore Doubly-Exponential Irrationality Criterion)"
+  description: >-
+    Unconditional, pure-Mathlib Lean 4 (v4.35.0, Mathlib 56a00585) proof of
+    Erdos265.erdos_265.variants.folklore_irrational and
+    Erdos265.erdos_265.variants.folklore_upper_bound from google-deepmind/formal-conjectures.
+  license: Apache-2.0
+authors:
+  - name: "Magicalliuning"
+    github: "Magicalliuning"
+classification:
+  arxiv:
+    - math.NT
+  msc2020:
+    - "11J72"
+sources:
+  - title: "Old and new problems and results in combinatorial number theory"
+    authors:
+      - name: "Paul Erdős"
+      - name: "Ronald L. Graham"
+    identifier: "Monographies de L'Enseignement Mathematique (1980)"
+    location: "Erdős Problem 265 (folklore irrationality criterion)"
+    relationship: formalizes
+related_formalizations:
+  - name: "google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/265.lean)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/265.lean"
+    relationship: formalizes
+automation:
+  methods:
+    - ai-assisted
+  notes: "100% pure-Mathlib Lean 4.35.0 formalization verified with -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true and #guard_msgs axiom audit."
