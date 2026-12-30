@@ -1,1 +1,7 @@
-import Erdos265Folklore.Folklore
+module
+
+public import Erdos265Folklore.Folklore
+
+
+@[expose] public section
+

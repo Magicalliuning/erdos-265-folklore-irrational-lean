@@ -1,14 +1,14 @@
 {
-  "challenge_module": "Erdos265Folklore",
-  "solution_module": "Audit",
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
   "theorem_names": [
-    "Audit.erdos_265_folklore_irrational",
-    "Audit.erdos_265_folklore_upper_bound"
+    "Erdos265.erdos_265.variants.folklore_irrational",
+    "Erdos265.erdos_265.variants.folklore_upper_bound"
   ],
+  "definition_names": [],
   "permitted_axioms": [
     "propext",
-    "Classical.choice",
-    "Quot.sound"
-  ],
-  "enable_nanoda": false
+    "Quot.sound",
+    "Classical.choice"
+  ]
 }

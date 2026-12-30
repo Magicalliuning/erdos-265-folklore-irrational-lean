@@ -1,11 +1,11 @@
 name = "erdos-265-folklore-irrational-lean"
 version = "0.1.0"
-defaultTargets = ["Erdos265Folklore", "Audit"]
-allowNonModules = true
+defaultTargets = ["Erdos265Folklore", "Challenge", "Solution"]
 
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
+pp.unicode.fun = true
 
 [[require]]
 name = "mathlib"
@@ -16,4 +16,9 @@ rev = "56a005855ea17e0b0958f73ec801ae140b0a1679"
 name = "Erdos265Folklore"
 
 [[lean_lib]]
-name = "Audit"
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

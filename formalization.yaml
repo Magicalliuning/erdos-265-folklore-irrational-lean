@@ -1,32 +1,103 @@
-version: 1
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
 project:
-  name: "Erdős Problem 265 (Folklore Doubly-Exponential Irrationality Criterion)"
+  name: "Erdős Problem 265: Folklore Doubly-Exponential Irrationality Criterion"
   description: >-
-    Unconditional, pure-Mathlib Lean 4 (v4.35.0, Mathlib 56a00585) proof of
-    Erdos265.erdos_265.variants.folklore_irrational and
-    Erdos265.erdos_265.variants.folklore_upper_bound from google-deepmind/formal-conjectures.
-  license: Apache-2.0
-authors:
-  - name: "Magicalliuning"
-    github: "Magicalliuning"
+    Unconditional pure-Mathlib Lean 4 proof of both folklore variants of Erdős Problem 265
+    (FormalConjectures/ErdosProblems/265.lean): for any strictly increasing sequence of positive
+    integers a_n satisfying a_n^(1/2^n) → ∞, the reciprocal sum ∑ 1/a_n is irrational, and hence
+    no rational-pair sequence can grow faster than doubly exponentially at base 2.
+  authors:
+    - "Magicalliuning"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Magicalliuning"
+
 classification:
   arxiv:
-    - math.NT
+    - "math.NT"
   msc2020:
     - "11J72"
+
 sources:
   - title: "Old and new problems and results in combinatorial number theory"
     authors:
-      - name: "Paul Erdős"
-      - name: "Ronald L. Graham"
-    identifier: "Monographies de L'Enseignement Mathematique (1980)"
-    location: "Erdős Problem 265 (folklore irrationality criterion)"
-    relationship: formalizes
-related_formalizations:
-  - name: "google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/265.lean)"
-    url: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/265.lean"
-    relationship: formalizes
+      - "Paul Erdős"
+      - "Ronald L. Graham"
+    id: "Monographies de L'Enseignement Mathematique 28 (1980)"
+    type: "book"
+    location: "Erdős Problem 265 (folklore doubly-exponential irrationality criterion)"
+    relationship: "formalizes"
+    note: "Formalizes the classical folklore irrationality criterion and resulting upper bound for rational-pair sequences."
+  - title: "Formal Conjectures: Erdős Problem 265"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/265.lean"
+    type: "other"
+    location: "Erdos265.erdos_265.variants.folklore_irrational and Erdos265.erdos_265.variants.folklore_upper_bound"
+    relationship: "formalizes"
+    note: "Verbatim target statements proved unconditionally."
+
+related_formalizations: []
+
+status:
+  scope: >-
+    Proves both folklore_irrational and folklore_upper_bound unconditionally against pure Mathlib
+    with zero sorry and zero custom axioms. Does not settle the open Erdős Problem 265 question
+    on slower doubly-exponential growth rates (e.g. c^(2^n) vs a_n^(1/2^n) → ∞).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "Erdos265.erdos_265.variants.folklore_irrational"
+      file: "Erdos265Folklore/Folklore.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "Erdos265.erdos_265.variants.folklore_upper_bound"
+      file: "Erdos265Folklore/Folklore.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
 automation:
   methods:
-    - ai-assisted
-  notes: "100% pure-Mathlib Lean 4.35.0 formalization verified with -DautoImplicit=false -DrelaxedAutoImplicit=false -DwarningAsError=true and #guard_msgs axiom audit."
+    - method: "agent"
+      models:
+        - "gemini-4-neon-xhigh"
+      framework: "Antigravity"
+      tool_setup: "AI-assisted Lean 4 formalization verified with Lean 4.35.0, lake comparator, NanoDa, and con-ron."
+  notes: "Unconditional pure-Mathlib formalization verified end-to-end with Palomar comparator."
+
+fidelity:
+  divergences: "None; matches FormalConjectures/ErdosProblems/265.lean definitions and theorem statements verbatim."
+
+review:
+  status: "author-verified"
+  notes: >-
+    Verified locally with scripts/check-lean-sources.py, formalization.yaml v0.4 JSON schema,
+    Lean 4.35.0 (-DwarningAsError=true -DautoImplicit=false), and lake comparator (NanoDa + con-ron + Lean).
+
+alignment:
+  namespace: "Erdos265"
+  statements:
+    - source: "FormalConjectures/ErdosProblems/265.lean"
+      lean: "Erdos265.erdos_265.variants.folklore_irrational"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact verbatim statement, unconditional."
+    - source: "FormalConjectures/ErdosProblems/265.lean"
+      lean: "Erdos265.erdos_265.variants.folklore_upper_bound"
+      module: "Challenge"
+      status: "proved"
+      note: "Exact verbatim statement, unconditional."
+
+acknowledgements: "Built on Mathlib4; target statements from google-deepmind/formal-conjectures."

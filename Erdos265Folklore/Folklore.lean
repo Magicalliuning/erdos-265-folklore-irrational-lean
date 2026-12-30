@@ -1,7 +1,12 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecificLimits.Normed
-import Mathlib.NumberTheory.Real.Irrational
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecificLimits.Normed
+public import Mathlib.NumberTheory.Real.Irrational
+public import Mathlib.Analysis.Complex.ExponentialBounds
+
+
+@[expose] public section
 
 open Filter BigOperators
 
