@@ -111,7 +111,7 @@
       "configFile": "lakefile.toml"
     }
   ],
-  "name": "erdos-265-folklore-irrational-lean",
+  "name": "erdos_265_folklore_irrational_lean",
   "lakeDir": ".lake",
   "fixedToolchain": false
 }
